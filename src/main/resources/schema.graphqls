@@ -1,0 +1,108 @@
+type User {
+  id: ID!
+  fullname: String!
+  email: String!
+  phone: String
+  products: [Product!]!
+  categories: [Category!]!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  images: String
+  users: [User!]!
+}
+
+type Product {
+  id: ID!
+  title: String!
+  quantity: Int!
+  description: String
+  price: Float!
+  userId: ID!
+  user: User
+}
+
+input UserInput {
+  fullname: String!
+  email: String!
+  password: String!
+  phone: String
+}
+
+input UserUpdateInput {
+  id: ID!
+  fullname: String
+  email: String
+  password: String
+  phone: String
+}
+
+input CategoryInput {
+  name: String!
+  images: String
+}
+
+input CategoryUpdateInput {
+  id: ID!
+  name: String
+  images: String
+}
+
+input ProductInput {
+  title: String!
+  quantity: Int!
+  description: String
+  price: Float!
+  userId: ID!
+}
+
+input ProductUpdateInput {
+  id: ID!
+  title: String
+  quantity: Int
+  description: String
+  price: Float
+  userId: ID
+}
+
+type Query {
+  # User queries
+  getAllUsers: [User!]!
+  getUserById(id: ID!): User
+  getUserByEmail(email: String!): User
+
+  # Category queries
+  getAllCategories: [Category!]!
+  getCategoryById(id: ID!): Category
+  getCategoryByName(name: String!): Category
+
+  # Product queries
+  getAllProducts: [Product!]!
+  getProductById(id: ID!): Product
+  getAllProductsOrderByPriceAsc: [Product!]!
+  getProductsByCategoryId(categoryId: ID!): [Product!]!
+  getProductsByUserId(userId: ID!): [Product!]!
+  getAvailableProductsOrderByPriceAsc: [Product!]!
+  searchProductsByTitle(title: String!): [Product!]!
+}
+
+type Mutation {
+  # User mutations
+  createUser(input: UserInput!): User!
+  updateUser(input: UserUpdateInput!): User
+  deleteUser(id: ID!): Boolean!
+  addUserToCategory(userId: ID!, categoryId: ID!): User
+  removeUserFromCategory(userId: ID!, categoryId: ID!): User
+
+  # Category mutations
+  createCategory(input: CategoryInput!): Category!
+  updateCategory(input: CategoryUpdateInput!): Category
+  deleteCategory(id: ID!): Boolean!
+
+  # Product mutations
+  createProduct(input: ProductInput!): Product!
+  updateProduct(input: ProductUpdateInput!): Product
+  deleteProduct(id: ID!): Boolean!
+}
